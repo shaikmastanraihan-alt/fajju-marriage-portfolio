@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d32">
+<title>Shaik Fajurulla | Marriage Portfolio</title>
+<style>
+:root{--navy:#101d32;--gold:#c5a46b;--gold2:#e4cf9d;--cream:#f8f4eb;--white:#fffdf8;--text:#26364b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at center,#263c5a,#101d32 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;opacity:0;animation:introAppear 1.5s ease forwards;transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+#intro:before{content:"";position:absolute;inset:13px;border:1px solid var(--gold)}
+#intro:after{content:"✧";position:absolute;top:27px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:25px}
+#intro.closed{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none}
+.intro-inner{position:relative;z-index:2;max-width:500px}
+.intro-small{color:#d5c5a5;letter-spacing:5px;font-size:11px;text-transform:uppercase;animation:revealUp 1s ease .4s both}
+.bismillah{color:var(--gold2);font-size:clamp(35px,9vw,55px);margin:24px 0;line-height:1.8;text-shadow:0 0 20px #c5a46b55;animation:revealUp 1.4s ease 1s both,glow 3s ease-in-out 2.5s infinite}
+.intro-line{width:85px;height:1px;background:var(--gold);margin:20px auto;animation:lineExpand 1.5s ease 1.4s both}
+.intro-name{color:var(--white);font-family:Georgia,serif;font-size:clamp(30px,8vw,48px);margin:23px 0 10px;animation:revealUp 1.2s ease 1.8s both}
+.intro-sub{color:var(--gold2);letter-spacing:4px;font-size:12px;animation:revealUp 1s ease 2.2s both}
+.enter-btn{margin-top:38px;background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:14px 32px;letter-spacing:3px;font-size:11px;animation:revealUp 1s ease 2.8s both;transition:.4s}
+.enter-btn:hover{background:var(--gold);color:var(--navy)}
+@keyframes introAppear{to{opacity:1}}@keyframes revealUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes lineExpand{from{width:0;opacity:0}to{width:85px;opacity:1}}@keyframes glow{0%,100%{text-shadow:0 0 10px #c5a46b33}50%{text-shadow:0 0 25px #e4cf9d99}}
+header{background:var(--navy);color:white;padding:18px 15px;text-align:center;border-bottom:2px solid var(--gold)}
+.brand{font-size:23px;letter-spacing:2px;color:var(--gold2)}.brand-sub{font-size:10px;letter-spacing:4px;color:#d4c5a9;margin-top:5px}
+nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:13px 8px;background:#14243b;position:sticky;top:0;z-index:50;border-bottom:1px solid #c5a46b66}
+nav button{background:transparent;border:1px solid transparent;color:#f3e8d1;padding:10px 13px;font-size:10px;letter-spacing:1.5px;transition:.3s}
+nav button.active,nav button:hover{border-color:var(--gold);color:var(--gold2)}
+.page{display:none;min-height:70vh;padding:35px 17px 65px}.page.active{display:block;animation:pageReveal .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageReveal{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:850px;margin:auto}.eyebrow{color:#9c7a43;text-align:center;letter-spacing:4px;font-size:11px;margin-bottom:12px}
+.heading{color:var(--navy);text-align:center;font-size:clamp(29px,7vw,43px);font-weight:500}
+.gold-line{width:75px;height:2px;background:var(--gold);margin:19px auto 30px}
+.card{background:var(--white);border:1px solid #d9c7a4;padding:24px;margin:17px auto;box-shadow:0 8px 28px #1729430b}
+.hero{background:linear-gradient(145deg,#14243b,#243b59);color:white;text-align:center;padding:55px 22px;border:1px solid var(--gold);position:relative}
+.hero:before{content:"";position:absolute;inset:9px;border:1px solid #c5a46b66;pointer-events:none}.hero>*{position:relative}
+.hero-label{letter-spacing:4px;color:var(--gold2);font-size:11px}.hero h1{font-size:clamp(32px,8vw,55px);font-weight:500;margin:22px 0 10px}.hero p{color:#e7dcc8;letter-spacing:2px;font-size:14px}.hero .arabic{font-size:29px;color:var(--gold2);margin:24px 0}
+.welcome{text-align:center;max-width:620px;margin:35px auto;font-size:20px;line-height:1.7}
+.home-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.action-btn{background:var(--navy);border:1px solid var(--gold);color:var(--gold2);padding:13px 22px;letter-spacing:2px;font-size:11px;transition:.3s}.action-btn:hover{background:var(--gold);color:var(--navy)}
+.portrait-frame{width:100%;max-width:310px;margin:0 auto 25px;padding:9px;border:2px solid var(--gold);background:var(--navy);box-shadow:0 10px 30px #17294322}
+.portrait-frame img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;background:#f0eadf}
+.portrait-placeholder{min-height:220px;align-items:center;justify-content:center;text-align:center;color:var(--gold2);font-size:14px;letter-spacing:2px}
+.caption{text-align:center;color:#987642;letter-spacing:4px;font-size:11px;margin-bottom:25px}
+.profile-name{text-align:center;color:var(--navy);font-size:32px;margin-bottom:7px}.profile-tag{text-align:center;color:#987642;letter-spacing:3px;font-size:11px;margin-bottom:25px}
+.details{width:100%;border-collapse:collapse;font-size:18px}.details td{padding:12px 8px;border-bottom:1px solid #e9dfcd;vertical-align:top}.details td:first-child{color:#8c6d3d;width:42%;font-weight:600}.details td:last-child{color:#24354a}
+.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.family-card{background:var(--white);border:1px solid #d9c7a4;padding:22px;text-align:center;transition:transform .3s,box-shadow .3s}.family-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #17294315}
+.family-card .symbol{font-size:25px;color:var(--gold);margin-bottom:12px}.family-card h3{color:var(--navy);font-size:20px;margin-bottom:9px}.family-card p{font-size:17px;line-height:1.5}.gold-text{color:#9b7842}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.gallery-item{border:1px solid var(--gold);background:var(--navy);padding:7px;overflow:hidden;cursor:pointer;box-shadow:0 5px 18px #17294312;transition:transform .35s,box-shadow .35s}
+.gallery-item:hover{transform:translateY(-5px);box-shadow:0 12px 25px #17294325}
+.gallery-item img{width:100%;height:300px;object-fit:contain;object-position:center;background:#f8f4eb;display:block;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.04)}
+.photo-caption{text-align:center;color:var(--gold2);font-size:12px;letter-spacing:2px;padding:10px 3px 5px}.photo-note{text-align:center;font-size:14px;color:#887653;margin-top:24px}
+#lightbox{position:fixed;inset:0;background:#000e;z-index:500;display:none;align-items:center;justify-content:center;padding:15px}
+#lightbox img{max-width:95%;max-height:85vh;object-fit:contain}#lightbox button{position:absolute;right:20px;top:20px;background:var(--gold);color:var(--navy);border:0;padding:10px 15px}
+footer{background:var(--navy);color:#d9c9a8;text-align:center;padding:28px 15px;border-top:2px solid var(--gold)}
+footer .arabic{font-size:25px;color:var(--gold2)}footer p{font-size:12px;letter-spacing:2px;margin-top:9px}
+@media(max-width:480px){.page{padding:28px 13px 50px}.card{padding:17px}.details{font-size:16px}.details td:first-child{width:40%}nav{gap:2px}nav button{padding:9px 8px;font-size:9px}.gallery-item img{height:190px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <div class="intro-inner">
+  <div class="intro-small">In the name of Allah</div>
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="intro-line"></div>
+  <div class="intro-small">A Marriage Portfolio</div>
+  <div class="intro-name">Shaik Fajurulla</div>
+  <div class="intro-sub">SUNNI MUSLIM</div>
+  <button class="enter-btn" onclick="enterPortfolio()">ENTER PORTFOLIO ↗</button>
+  <div class="intro-line"></div>
+  <div class="intro-small">With the blessings of Allah</div>
+ </div>
+</div>
+<header><div class="brand">SHAIK FAJURULLA</div><div class="brand-sub">MARRIAGE PORTFOLIO</div></header>
+<nav>
+ <button class="active" onclick="showPage('home',this)">HOME</button>
+ <button onclick="showPage('groom',this)">GROOM</button>
+ <button onclick="showPage('family',this)">FAMILY</button>
+ <button onclick="showPage('photos',this)">PHOTOS</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="container">
+  <div class="hero"><div class="hero-label">A BEAUTIFUL NEW BEGINNING</div><div class="arabic">الحمد لله</div><h1>Shaik Fajurulla</h1><p>FAJJU | SUNNI MUSLIM</p><div class="gold-line"></div><p>Marriage Profile</p></div>
+  <div class="welcome">Assalamu Alaikum wa Rahmatullahi wa Barakatuh.<br><br>With the blessings of Almighty Allah, we are pleased to present this profile of Shaik Fajurulla and his family.</div>
+  <div class="home-actions"><button class="action-btn" onclick="showPage('groom')">VIEW GROOM PROFILE</button><button class="action-btn" onclick="showPage('family')">MEET THE FAMILY</button></div>
+ </div>
+</section>
+<section id="groom" class="page">
+ <div class="container"><div class="eyebrow">PERSONAL PROFILE</div><h2 class="heading">About The Groom</h2><div class="gold-line"></div>
+  <div class="portrait-frame"><img src="groom.jpg" alt="Shaik Fajurulla" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="portrait-placeholder" style="display:none">ADD GROOM PHOTO<br><br>Save the image as groom.jpg</div></div>
+  <div class="caption">THE GROOM</div><div class="card"><div class="profile-name">Shaik Fajurulla</div><div class="profile-tag">FAJJU · SUNNI MUSLIM</div>
+   <table class="details">
+    <tr><td>Full Name</td><td>Shaik Fajurulla</td></tr><tr><td>Date of Birth</td><td>01 November 1999</td></tr><tr><td>Religion</td><td>Sunni Muslim</td></tr><tr><td>Education</td><td>B.Com (Degree)</td></tr><tr><td>Occupation</td><td>Wholesale Medical Shop</td></tr><tr><td>Work Location</td><td>Rajahmundry</td></tr><tr><td>Monthly Salary</td><td>₹22,000</td></tr><tr><td>Height</td><td>5'3" (162 cm)</td></tr><tr><td>Native Place</td><td>Rajahmundry, Andhra Pradesh</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+<section id="family" class="page">
+ <div class="container"><div class="eyebrow">ROOTS & RELATIONSHIPS</div><h2 class="heading">Family Details</h2><div class="gold-line"></div>
+  <div class="family-grid">
+   <div class="family-card"><div class="symbol">✧</div><h3>Father</h3><p><b>Shaik Abdul Subhani</b></p><p>Real Estate</p></div>
+   <div class="family-card"><div class="symbol">✧</div><h3>Mother</h3><p><b>Shaik Fathimunnisa</b></p><p>Homemaker</p></div>
+   <div class="family-card"><div class="symbol">✧</div><h3>Elder Brother</h3><p><b>Shaik Shaffiyulla</b></p><p>B.Sc., BZC · Lab Technician</p><p class="gold-text">Married</p><p>Wife: Shaik Gousia Akhtar</p><p>B.Sc., MCCS · Homemaker</p></div>
+   <div class="family-card"><div class="symbol">✧</div><h3>Younger Brother</h3><p><b>Shaik Sameerulla</b></p><p>ITI · Senior Car Mechanic</p><p class="gold-text">Married</p><p>Wife: Shaik Khamarunnisa Parveen</p><p>B.Com · Homemaker</p></div>
+  </div>
+  <div class="card" style="text-align:center;margin-top:25px"><h3 style="color:var(--navy);font-weight:normal;margin-bottom:8px">Family Residence</h3><p style="font-size:19px">Rajahmundry, Andhra Pradesh, India</p></div>
+ </div>
+</section>
+<section id="photos" class="page">
+ <div class="container"><div class="eyebrow">MEMORIES & MOMENTS</div><h2 class="heading">Groom Photography</h2><div class="gold-line"></div>
+  <div class="gallery">
+   <div class="gallery-item" onclick="openPhoto('groom1.jpg')"><img src="groom1.jpg" alt="Groom photograph one"><div class="photo-caption">PORTRAIT I</div></div>
+   <div class="gallery-item" onclick="openPhoto('groom2.jpg')"><img src="groom2.jpg" alt="Groom photograph two"><div class="photo-caption">PORTRAIT II</div></div>
+   <div class="gallery-item" onclick="openPhoto('groom3.jpg')"><img src="groom3.jpg" alt="Groom photograph three"><div class="photo-caption">PORTRAIT III</div></div>
+   <div class="gallery-item" onclick="openPhoto('groom4.jpg')"><img src="groom4.jpg" alt="Groom photograph four"><div class="photo-caption">PORTRAIT IV</div></div>
+  </div>
+  <p class="photo-note">A collection of four selected groom photographs.</p>
+ </div>
+</section>
+</main>
+<footer><div class="arabic">بارك الله لكم</div><p>MAY ALLAH BLESS THIS JOURNEY</p><p style="margin-top:17px;color:#bda779">SHAIK FAJURULLA · MARRIAGE PORTFOLIO</p></footer>
+<div id="lightbox" onclick="closeLightbox()"><button onclick="closeLightbox()">CLOSE ✕</button><img id="lightboxImage" src="" alt="Groom photograph preview"></div>
+<script>
+function enterPortfolio(){document.getElementById('intro').classList.add('closed')}
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button){button.classList.add('active')}else{document.querySelectorAll('nav button').forEach(b=>{if(b.textContent.toLowerCase()===id)b.classList.add('active')})}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPhoto(src){document.getElementById('lightboxImage').src=src;document.getElementById('lightbox').style.display='flex'}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';document.getElementById('lightboxImage').src=''}
+</script>
+</body>
+</html>
